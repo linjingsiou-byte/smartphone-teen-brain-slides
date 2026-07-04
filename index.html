@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手機與孩子的大腦：家長必知的科學研究</title>
+  <meta name="description" content="2021-2026年關於手機、短影音與青少年學習的研究整理，供國小家長參考" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --board: #2d4a2d;
+      --chalk-white: #f0ede0;
+      --chalk-yellow: #f5e642;
+      --chalk-pink: #f5a0a0;
+      --chalk-blue: #90d0f5;
+      --chalk-green: #90f5b0;
+      --chalk-orange: #f5c070;
+      --wood: #8b5e3c;
+      --wood-light: #a0704a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a1a1a;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow: hidden;
+      height: 100vh; width: 100vw;
+    }
+
+    .slideshow { width: 100vw; height: 100vh; position: relative; }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .slide.active { opacity: 1; pointer-events: all; }
+
+    /* ── Board ── */
+    .board {
+      width: 95vw; height: 92vh;
+      background: var(--board);
+      border: 15px solid var(--wood);
+      border-radius: 6px;
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.35), 0 8px 40px rgba(0,0,0,0.8), 4px 4px 0 var(--wood-light);
+      position: relative; overflow: hidden;
+      padding: 28px 48px 32px;
+      display: flex; flex-direction: column;
+    }
+    .board::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(transparent,transparent 79px,rgba(255,255,255,0.04) 79px,rgba(255,255,255,0.04) 80px);
+      pointer-events: none; z-index: 0;
+    }
+
+    .board-tray {
+      position: absolute; bottom: -15px; left: -15px; right: -15px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--wood-light), var(--wood));
+      border-radius: 0 0 5px 5px; z-index: 10;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+    }
+    .chalk-piece { width: 36px; height: 10px; border-radius: 5px; opacity: 0.8; }
+
+    .board-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+    }
+
+    .slide-badge {
+      position: absolute; top: 6px; right: 12px;
+      font-size: 13px; color: rgba(240,237,224,0.4);
+      font-family: 'Caveat', cursive;
+    }
+
+    .eraser-marks {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.025;
+      background-image: repeating-linear-gradient(45deg,rgba(255,255,255,0.5) 0px,rgba(255,255,255,0.5) 2px,transparent 2px,transparent 20px);
+    }
+
+    /* ── Typography ── */
+    .chalk-title {
+      font-weight: 900; color: var(--chalk-yellow);
+      text-shadow: 0 0 16px rgba(245,230,66,0.4), 2px 2px 0 rgba(0,0,0,0.3);
+      letter-spacing: 0.04em; line-height: 1.3;
+    }
+    .chalk-text { color: var(--chalk-white); text-shadow: 1px 1px 2px rgba(0,0,0,0.3); line-height: 1.65; }
+
+    .hy { color: var(--chalk-yellow); font-weight: 700; }
+    .hp { color: var(--chalk-pink);   font-weight: 700; }
+    .hb { color: var(--chalk-blue);   font-weight: 700; }
+    .hg { color: var(--chalk-green);  font-weight: 700; }
+    .ho { color: var(--chalk-orange); font-weight: 700; }
+
+    .chalk-ul { color: var(--chalk-white); display: inline-block; border-bottom: 3px solid currentColor; padding-bottom: 1px; }
+
+    .chalk-divider {
+      width: 100%; height: 3px;
+      background: linear-gradient(to right, transparent, rgba(240,237,224,0.5), transparent);
+      margin: 7px 0; border-radius: 2px;
+    }
+
+    .source-note {
+      font-size: 11px; color: rgba(240,237,224,0.32);
+      margin-top: auto; text-align: right; font-style: italic; padding-top: 4px;
+    }
+
+    /* ── Boxes ── */
+    .cb  { border: 2px dashed rgba(240,237,224,0.35); border-radius: 7px; padding: 11px 15px; position: relative; }
+    .cby { border-color: rgba(245,230,66,0.5);  background: rgba(245,230,66,0.05); }
+    .cbp { border-color: rgba(245,160,160,0.5); background: rgba(245,160,160,0.05); }
+    .cbb { border-color: rgba(144,208,245,0.5); background: rgba(144,208,245,0.05); }
+    .cbg { border-color: rgba(144,245,176,0.5); background: rgba(144,245,176,0.05); }
+    .cbo { border-color: rgba(245,192,112,0.5); background: rgba(245,192,112,0.05); }
+
+    /* ── Tag ── */
+    .tag {
+      display: inline-block; padding: 3px 12px; border-radius: 18px;
+      font-size: 15px; font-weight: 700; margin: 2px;
+    }
+
+    /* ── Thumb image (small, decorative) ── */
+    .thumb {
+      border-radius: 8px; object-fit: cover;
+      filter: sepia(15%) brightness(0.9) contrast(1.05);
+      border: 2px solid rgba(240,237,224,0.2);
+      flex-shrink: 0;
+    }
+
+    /* ── List ── */
+    .cl { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .cl li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+    .cl li .b { flex-shrink: 0; margin-top: 1px; }
+
+    /* ── Layouts ── */
+    /* Text-dominant with small image accent on the right */
+    .lay-txt-img {
+      display: grid; grid-template-columns: 1fr 200px;
+      gap: 22px; align-items: start; flex: 1;
+    }
+    /* Two equal text columns */
+    .lay-two {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; flex: 1;
+    }
+    /* Three columns */
+    .lay-three {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px; flex: 1;
+    }
+    /* Four cards */
+    .lay-four {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 13px; flex: 1;
+    }
+    /* Centre hero */
+    .lay-center {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; height: 100%; gap: 14px;
+    }
+    /* Compare (three cols: left / vs / right) */
+    .lay-compare {
+      display: grid; grid-template-columns: 1fr 50px 1fr;
+      gap: 12px; align-items: stretch;
+    }
+    .vs-badge {
+      font-family: 'Caveat', cursive; font-size: 28px;
+      color: var(--chalk-pink);
+      text-shadow: 0 0 12px rgba(245,160,160,0.5);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Card with big ghost number */
+    .card-num {
+      font-family: 'Caveat', cursive; font-size: 42px; font-weight: 700;
+      line-height: 1; opacity: 0.2; position: absolute; top: 4px; right: 10px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 13px; z-index: 100;
+      background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .nav-btn {
+      background: rgba(240,237,224,0.15); border: 2px solid rgba(240,237,224,0.3);
+      color: var(--chalk-white); font-size: 17px; width: 38px; height: 38px;
+      border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(240,237,224,0.3); transform: scale(1.1); }
+    .nav-dots { display: flex; gap: 6px; align-items: center; }
+    .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(240,237,224,0.3); cursor: pointer; transition: all 0.2s;
+    }
+    .nav-dot.active { background: var(--chalk-yellow); transform: scale(1.35); }
+    .key-hint { position: fixed; bottom: 22px; right: 26px; font-size: 11px; color: rgba(255,255,255,0.22); z-index: 100; }
+
+    /* ── Animations ── */
+    @keyframes cw { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .slide.active .a { animation: cw 0.4s ease forwards; }
+    .slide.active .a:nth-child(1) { animation-delay: 0.04s; opacity:0; }
+    .slide.active .a:nth-child(2) { animation-delay: 0.15s; opacity:0; }
+    .slide.active .a:nth-child(3) { animation-delay: 0.26s; opacity:0; }
+    .slide.active .a:nth-child(4) { animation-delay: 0.37s; opacity:0; }
+    .slide.active .a:nth-child(5) { animation-delay: 0.48s; opacity:0; }
+    .slide.active .a:nth-child(6) { animation-delay: 0.59s; opacity:0; }
+    .slide.active .a:nth-child(7) { animation-delay: 0.70s; opacity:0; }
+  </style>
+</head>
+<body>
+<div class="slideshow" id="slideshow">
+
+<!-- ══ S1 封面 ══ -->
+<div class="slide active" id="slide-1">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="lay-center">
+        <div class="a" style="font-family:'Caveat',cursive;font-size:19px;color:rgba(240,237,224,0.45);letter-spacing:0.2em;">📋 國小家長座談 ─ 科學研究整理</div>
+        <div class="a">
+          <div class="chalk-title" style="font-size:52px;text-align:center;margin-bottom:6px;">📵 立法禁止 14 歲前</div>
+          <div class="chalk-title" style="font-size:52px;text-align:center;">使用手機吧！</div>
+        </div>
+        <div class="chalk-divider a"></div>
+        <div class="a chalk-text" style="font-size:22px;text-align:center;line-height:1.85;">
+          2021–2026 年最新研究告訴我們<br/>
+          <span class="hy">手機與短影音</span>，正在悄悄改變孩子的大腦
+        </div>
+        <div class="a" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:2px;">
+          <span class="tag" style="background:rgba(245,230,66,0.15);border:2px solid rgba(245,230,66,0.4);color:var(--chalk-yellow);">🧠 神經科學</span>
+          <span class="tag" style="background:rgba(144,208,245,0.15);border:2px solid rgba(144,208,245,0.4);color:var(--chalk-blue);">🧩 認知心理學</span>
+          <span class="tag" style="background:rgba(144,245,176,0.15);border:2px solid rgba(144,245,176,0.4);color:var(--chalk-green);">📚 教育學</span>
+          <span class="tag" style="background:rgba(245,160,160,0.15);border:2px solid rgba(245,160,160,0.4);color:var(--chalk-pink);">😴 睡眠科學</span>
+        </div>
+        <div class="a" style="font-size:13px;color:rgba(240,237,224,0.28);margin-top:6px;">
+          資料來源：歐洲兒童青少年精神醫學期刊 × Frontiers × PubMed（2021–2026）
+        </div>
+      </div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+    </div>
+    <div class="slide-badge">1 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S2 研究趨勢 ══ -->
+<div class="slide" id="slide-2">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🔬 研究趨勢：重要的不是「用多久」</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+
+        <!-- 第一層：舊 vs 新（左右並排） -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+          <div class="cb cbp" style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:16px;color:var(--chalk-pink);font-weight:700;">❌ 舊觀念（早期研究）</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.6;">
+              只看<span style="text-decoration:line-through;opacity:0.55;">「螢幕時間多長」</span><br/>就判斷對孩子好或壞
+            </div>
+          </div>
+          <div class="cb cbg" style="display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:16px;color:var(--chalk-green);font-weight:700;">✅ 近年研究新發現</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.6;">
+              真正重要的是：<span class="hy">「使用什麼內容」</span><br/>
+              以及：<span class="hy">「平台如何設計」</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二層：三大焦點平台（全寬橫條） -->
+        <div class="cb cbo" style="display:flex;align-items:center;gap:20px;padding:12px 18px;">
+          <div style="flex:1;">
+            <div class="ho" style="font-size:16px;margin-bottom:5px;">🎯 三大焦點平台的共同機制</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.5;">
+              <span class="ho">演算法推薦 ＋ 無限滑動</span>已成為神經科學、認知心理學、教育學<span class="ho">共同關注</span>的焦點
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;flex-shrink:0;">
+            <div style="text-align:center;">
+              <div style="font-size:26px;">📱</div>
+              <div style="font-size:13px;color:var(--chalk-orange);margin-top:3px;">TikTok</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:26px;">📸</div>
+              <div style="font-size:13px;color:var(--chalk-orange);margin-top:3px;">IG Reels</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:26px;">▶️</div>
+              <div style="font-size:13px;color:var(--chalk-orange);margin-top:3px;">YT Shorts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第三層：三大研究領域（三欄平放） -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;flex:1;">
+          <div class="cb cbb" style="text-align:center;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+            <div style="font-size:28px;">🧠</div>
+            <div class="hb" style="font-size:17px;">神經科學</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.7;">大腦如何對手機上癮</div>
+          </div>
+          <div class="cb cby" style="text-align:center;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+            <div style="font-size:28px;">🧩</div>
+            <div class="hy" style="font-size:17px;">認知心理學</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.7;">注意力、記憶、思考的影響</div>
+          </div>
+          <div class="cb cbg" style="text-align:center;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+            <div style="font-size:28px;">📚</div>
+            <div class="hg" style="font-size:17px;">教育學</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.7;">學習行為與課堂表現</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="source-note">資料來源：Springer Nature / European Child &amp; Adolescent Psychiatry 2026</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+    </div>
+    <div class="slide-badge">2 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S3 獎賞系統 ══ -->
+<div class="slide" id="slide-3">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🎰 大腦的獎賞系統被「劫持」了</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+        <!-- 上方主框：科學發現 -->
+        <div class="cb cby" style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;">
+          <div>
+            <div class="hy" style="font-size:17px;margin-bottom:8px;">🔬 科學發現</div>
+            <div class="chalk-text" style="font-size:19px;line-height:1.7;">
+              手機與短影音反覆啟動大腦的 <span class="hy">獎賞預測系統</span><br/>
+              <span style="font-size:14px;opacity:0.65;">（Reward Prediction System）</span>
+            </div>
+          </div>
+          <img src="img_brain_reward.png" class="thumb" style="width:145px;height:145px;" alt="大腦獎賞系統" />
+        </div>
+        <!-- 下方兩欄 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;flex:1;">
+          <div class="cb cbp" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hp" style="font-size:17px;">🎣 讓人停不下來的秘密</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.65;">
+              影音很短，所以你會一直<br/>
+              <span class="hy">「期待下一支是不是更精彩」</span><br/>
+              這種 <span class="hp">不確定性</span> 才是關鍵！
+            </div>
+          </div>
+          <div class="cb cbo" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="ho" style="font-size:17px;">⚠️ 最強的制約機制之一</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.65;">
+              讓孩子 <span class="chalk-ul ho">一直滑、停不下來</span><br/>
+              就像吃角子老虎機一樣<br/>
+              <span style="font-size:14px;opacity:0.7;">「不確定」才是最強的上癮機制</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：Frontiers in Neural Circuits — Mesocorticolimbic Dopamine Pathways Across Adolescence</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+    </div>
+    <div class="slide-badge">3 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S4 油門強煞車弱 ══ -->
+<div class="slide" id="slide-4">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🚗 青少年大腦：油門強、煞車弱</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+        <!-- 上方小標 + 圖 -->
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="chalk-text" style="font-size:17px;opacity:0.75;flex:1;">🧠 青春期大腦有兩個關鍵特徵：</div>
+          <img src="img_gas_brake.png" class="thumb" style="width:130px;height:110px;" alt="油門強煞車弱" />
+        </div>
+        <!-- 下方兩欄：油門 vs 煞車 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+          <div class="cb cbp" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hp" style="font-size:17px;">🔴 油門（獎賞系統）：成熟較早</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.6;">
+              <span class="hy">伏隔核 × 紋狀體</span><br/>
+              對新奇刺激、社群回饋 <span class="hp">十分敏感</span>！<br/>
+              <span style="font-size:14px;opacity:0.7;">➜ 按讚、留言容易讓孩子上癮</span>
+            </div>
+          </div>
+          <div class="cb cbb" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hb" style="font-size:17px;">🔵 煞車（前額葉）：成熟較慢</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.6;">
+              <span class="hb">前額葉皮質</span>負責：<br/>
+              專注・抑制衝動・長期規畫・延遲滿足<br/>
+              <span style="font-size:14px;opacity:0.7;">➜ 要到 <span class="hb">二十多歲</span> 才完全成熟！</span>
+            </div>
+          </div>
+        </div>
+        <!-- 結論框 -->
+        <div class="cb cby" style="padding:12px 16px;">
+          <div class="chalk-text" style="font-size:18px;line-height:1.6;">
+            ➡️ 青春期 = 油門全開、煞車未熟
+            &nbsp;→&nbsp;<span class="hy">這是沉迷社群媒體的重要神經生理基礎</span>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：PubMed — Adolescent Brain Development and Contextual Influences: A Decade in Review</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+    </div>
+    <div class="slide-badge">4 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S5 注意力 A ══ -->
+<div class="slide" id="slide-5">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">👁️ 注意力 ①：兩種截然不同的模式</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:1;margin-top:8px;" class="a">
+        <div class="lay-compare" style="flex:1;">
+          <div class="cb cbg" style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;font-size:32px;">🎓</div>
+            <div class="hg" style="font-size:20px;text-align:center;">持續專注</div>
+            <div class="chalk-text" style="font-size:13px;text-align:center;opacity:0.65;">Sustained Attention</div>
+            <ul class="cl" style="margin-top:4px;">
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">長時間閱讀文章</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">深入思考複雜問題</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">持續推導數學</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">等待成果慢慢出現</span></li>
+            </ul>
+            <div class="cb cbg" style="text-align:center;margin-top:auto;padding:8px;">
+              <div class="hg" style="font-size:15px;">📚 學習必須靠這個！</div>
+            </div>
+          </div>
+          <div class="vs-badge" style="font-size:38px;">≠</div>
+          <div class="cb cbp" style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;font-size:32px;">📱</div>
+            <div class="hp" style="font-size:20px;text-align:center;">快速切換</div>
+            <div class="chalk-text" style="font-size:13px;text-align:center;opacity:0.65;">Attentional Switching</div>
+            <ul class="cl" style="margin-top:4px;">
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">每 15～30 秒自動切換</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">不停刷新演算法推薦</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">高密度感官刺激</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">即時得到回饋</span></li>
+            </ul>
+            <div class="cb cbp" style="text-align:center;margin-top:auto;padding:8px;">
+              <div class="hp" style="font-size:15px;">📱 短影音在訓練這個！</div>
+            </div>
+          </div>
+        </div>
+        <div class="cb cby" style="text-align:center;padding:13px;">
+          <div class="hy" style="font-size:19px;">兩者正在訓練<span class="chalk-ul hy">截然不同</span>的大腦迴路，長期下來難以互換</div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：Springer — Taming the endless scroll? Short-form videos, digital routines and neurocognitive outcomes in youth</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+    </div>
+    <div class="slide-badge">5 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S6 注意力 B ══ -->
+<div class="slide" id="slide-6">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">👁️ 注意力 ②：孩子在課堂的反應</div>
+      <div class="chalk-divider a"></div>
+      <div class="lay-txt-img a" style="margin-top:8px;align-items:start;">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="cb cbo">
+            <div class="ho" style="font-size:17px;margin-bottom:7px;">🧠 長期刷短影音後，大腦的變化</div>
+            <div class="chalk-text" style="font-size:19px;line-height:1.7;">
+              大腦開始「期待」每隔<span class="ho">十幾秒</span>就有新刺激<br/>
+              一旦刺激停止，立刻感到<span class="ho">無聊、焦躁、坐不住</span>
+            </div>
+          </div>
+          <div class="cb cbp">
+            <div class="hp" style="font-size:17px;margin-bottom:8px;">😫 結果：孩子覺得課堂變得…</div>
+            <ul class="cl">
+              <li><span class="b">😮‍💨</span><span class="chalk-text" style="font-size:19px;">老師講課「<span class="hp">太慢了</span>」——想要快速刺激</span></li>
+              <li><span class="b">📖</span><span class="chalk-text" style="font-size:19px;">閱讀文章「<span class="hp">太長了</span>」——難以持續專注</span></li>
+              <li><span class="b">🔢</span><span class="chalk-text" style="font-size:19px;">數學推導「<span class="hp">根本沒耐心</span>」——等不及答案</span></li>
+            </ul>
+          </div>
+          <div class="cb cby">
+            <div class="hy" style="font-size:17px;margin-bottom:6px;">💬 老師普遍的感受</div>
+            <div class="chalk-text" style="font-size:19px;line-height:1.6;">
+              學生愈來愈「<span class="chalk-ul hy">坐不住</span>」<br/>
+              <span style="font-size:15px;opacity:0.7;">這不是孩子的錯，而是大腦被訓練成特定模式的結果</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;justify-content:center;padding-top:4px;">
+          <img src="img_attention.png" class="thumb" style="width:195px;height:210px;" alt="注意力對比" />
+        </div>
+      </div>
+      <div class="source-note">資料來源：Springer — Taming the endless scroll? Short-form videos, digital routines and neurocognitive outcomes in youth</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+    </div>
+    <div class="slide-badge">6 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S7 工作記憶 ══ -->
+<div class="slide" id="slide-7">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🧩 工作記憶超載：多工是傷害</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+        <!-- 上方主框：RAM說明 + 圖 -->
+        <div class="cb cbb" style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;">
+          <div>
+            <div class="hb" style="font-size:17px;margin-bottom:8px;">🧠 什麼是工作記憶（Working Memory）？</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.65;">
+              大腦「暫時儲存並處理」資訊的空間<br/>
+              就像電腦的 <span class="hb">RAM</span>——容量有限，超載就當機<br/>
+              <span style="font-size:14px;opacity:0.7;">高頻切換資訊 → 增加認知負荷 → 超出 RAM 容量</span>
+            </div>
+          </div>
+          <img src="img_memory.png" class="thumb" style="width:145px;height:145px;" alt="工作記憶超載" />
+        </div>
+        <!-- 下方兩欄 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;flex:1;">
+          <div class="cb cby" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hy" style="font-size:17px;">⚠️ 高頻切換的三大影響</div>
+            <ul class="cl">
+              <li><span class="b">📉</span><span class="chalk-text" style="font-size:17px;"><span class="hy">閱讀理解</span>↓ 讀完記不住</span></li>
+              <li><span class="b">📉</span><span class="chalk-text" style="font-size:17px;"><span class="hy">問題解決</span>↓ 思路容易斷</span></li>
+              <li><span class="b">📉</span><span class="chalk-text" style="font-size:17px;"><span class="hy">深度推理</span>↓ 無法層層思考</span></li>
+            </ul>
+          </div>
+          <div class="cb cbp" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hp" style="font-size:17px;">🚨 影響最明顯的情境</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.65;">
+              同時 <span class="hp">看影片 + 聊天 + 查資料</span><br/>
+              三件事同時搶佔有限的<br/>工作記憶空間 → 全部效率下降
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：PubMed — Feeds, feelings, and focus: cognitive and mental health correlates of short-form video use</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+    </div>
+    <div class="slide-badge">7 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S8 執行功能 ══ -->
+<div class="slide" id="slide-8">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🎮 執行功能：自控力正在弱化</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:1;margin-top:8px;" class="a">
+        <div class="cb cbb">
+          <div class="hb" style="font-size:17px;margin-bottom:8px;">🧠 執行功能（Executive Function）包含：</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="tag" style="background:rgba(144,208,245,0.15);border:2px solid rgba(144,208,245,0.4);color:var(--chalk-blue);">🧘 自我控制</span>
+            <span class="tag" style="background:rgba(144,208,245,0.15);border:2px solid rgba(144,208,245,0.4);color:var(--chalk-blue);">🛑 抑制衝動</span>
+            <span class="tag" style="background:rgba(144,208,245,0.15);border:2px solid rgba(144,208,245,0.4);color:var(--chalk-blue);">📋 任務規畫</span>
+            <span class="tag" style="background:rgba(144,208,245,0.15);border:2px solid rgba(144,208,245,0.4);color:var(--chalk-blue);">⏳ 延遲滿足</span>
+          </div>
+          <div class="chalk-text" style="font-size:15px;margin-top:6px;opacity:0.7;">由前額葉主導，是學習成功的核心能力，但也是最晚成熟的腦區</div>
+        </div>
+        <div class="lay-four" style="flex:1;">
+          <div class="cb cbp" style="position:relative;">
+            <div class="card-num" style="color:var(--chalk-pink);">①</div>
+            <div class="hp" style="font-size:17px;margin-bottom:6px;">研究發現</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.6;">
+              過度依賴<span class="hp">即時回饋</span>（按讚、留言、短影音）<br/>與執行功能<span class="hp">表現較弱</span>有關聯
+            </div>
+          </div>
+          <div class="cb cbo" style="position:relative;">
+            <div class="card-num" style="color:var(--chalk-orange);">②</div>
+            <div class="ho" style="font-size:17px;margin-bottom:6px;">對學習的影響</div>
+            <ul class="cl">
+              <li><span class="b">❌</span><span class="chalk-text" style="font-size:17px;">作業一直拖延</span></li>
+              <li><span class="b">❌</span><span class="chalk-text" style="font-size:17px;">無法安靜坐著</span></li>
+              <li><span class="b">❌</span><span class="chalk-text" style="font-size:17px;">遇到困難就放棄</span></li>
+            </ul>
+          </div>
+          <div class="cb cby" style="position:relative;">
+            <div class="card-num" style="color:var(--chalk-yellow);">③</div>
+            <div class="hy" style="font-size:17px;margin-bottom:6px;">前額葉發展</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.6;">
+              前額葉到<span class="hy">二十多歲</span>才完全成熟<br/>
+              青春期是最關鍵的<span class="hy">塑造時期</span>
+            </div>
+          </div>
+          <div class="cb cbg" style="position:relative;">
+            <div class="card-num" style="color:var(--chalk-green);">④</div>
+            <div class="hg" style="font-size:17px;margin-bottom:6px;">📌 研究現況</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.6;">
+              因果方向仍在研究中<br/>但已有<span class="hg">相當一致</span>的關聯性證據
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：PubMed — Neuroscientific approaches to adolescent social media use</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+    </div>
+    <div class="slide-badge">8 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S9 睡眠 A ══ -->
+<div class="slide" id="slide-9">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">😴 睡眠 ①：目前證據最一致的警訊</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+        <!-- 上方主框：睡前後果 + 圖 -->
+        <div class="cb cbp" style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;">
+          <div>
+            <div class="hp" style="font-size:17px;margin-bottom:8px;">🌙 睡前滑短影音的直接後果</div>
+            <ul class="cl">
+              <li><span class="b">⏰</span><span class="chalk-text" style="font-size:17px;">入睡 <span class="hp">延遲</span>——藍光抑制褪黑激素分泌</span></li>
+              <li><span class="b">⏳</span><span class="chalk-text" style="font-size:17px;">整體睡眠時間 <span class="hp">縮短</span></span></li>
+              <li><span class="b">💤</span><span class="chalk-text" style="font-size:17px;">深層 REM 睡眠 <span class="hp">減少</span>（記憶鞏固減弱）</span></li>
+              <li><span class="b">☀️</span><span class="chalk-text" style="font-size:17px;">白天精神 <span class="hp">疲倦</span>、難以專注</span></li>
+            </ul>
+          </div>
+          <img src="img_teen_sleep.png" class="thumb" style="width:145px;height:145px;" alt="睡前滑手機" />
+        </div>
+        <!-- 下方兩欄 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;flex:1;">
+          <div class="cb cby" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hy" style="font-size:17px;">⚠️ 睡眠不足連帶影響</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+              <div class="chalk-text" style="font-size:17px;">❌ 注意力↓</div>
+              <div class="chalk-text" style="font-size:17px;">❌ 記憶鞏固↓</div>
+              <div class="chalk-text" style="font-size:17px;">❌ 情緒控制↓</div>
+              <div class="chalk-text" style="font-size:17px;">❌ 學習效率↓</div>
+            </div>
+          </div>
+          <div class="cb cbb" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="hb" style="font-size:17px;">💡 科學家的結論</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.65;">
+              睡眠很可能是<br/>
+              <span class="hb">手機影響學習</span>的最重要<br/>
+              <span class="hb">中介因素</span>（連結其他三項）
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：Journal of Education and Educational Research — The Impact of Social Media on the Adolescent Brain</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+    </div>
+    <div class="slide-badge">9 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S10 睡眠 B ══ -->
+<div class="slide" id="slide-10">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">😴 睡眠 ②：為什麼會陷入惡性循環？</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:14px;flex:1;margin-top:10px;" class="a">
+        <!-- Cycle -->
+        <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;gap:8px;align-items:center;">
+          <div class="cb cbp" style="text-align:center;padding:14px 8px;">
+            <div style="font-size:26px;">📱</div>
+            <div class="hp" style="font-size:15px;margin-top:5px;">睡前滑手機</div>
+          </div>
+          <div style="font-size:22px;color:var(--chalk-orange);text-align:center;">→</div>
+          <div class="cb cbo" style="text-align:center;padding:14px 8px;">
+            <div style="font-size:26px;">😵</div>
+            <div class="ho" style="font-size:15px;margin-top:5px;">睡眠品質差</div>
+          </div>
+          <div style="font-size:22px;color:var(--chalk-orange);text-align:center;">→</div>
+          <div class="cb cby" style="text-align:center;padding:14px 8px;">
+            <div style="font-size:26px;">🥱</div>
+            <div class="hy" style="font-size:15px;margin-top:5px;">白天疲倦<br/>自控力↓</div>
+          </div>
+          <div style="font-size:22px;color:var(--chalk-orange);text-align:center;">→</div>
+          <div class="cb cbp" style="text-align:center;padding:14px 8px;">
+            <div style="font-size:26px;">📲</div>
+            <div class="hp" style="font-size:15px;margin-top:5px;">更難抵抗<br/>手機誘惑</div>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:inline-block;border:2px dashed rgba(245,160,160,0.5);border-radius:6px;padding:6px 24px;background:rgba(245,160,160,0.07);">
+            <span class="hp" style="font-size:17px;">🔄 惡性循環，一環扣一環</span>
+          </div>
+        </div>
+        <div class="lay-two" style="gap:14px;flex:unset;">
+          <div class="cb cbb">
+            <div class="hb" style="font-size:17px;margin-bottom:7px;">🔬 藍光的影響機制</div>
+            <div class="chalk-text" style="font-size:18px;line-height:1.65;">
+              手機螢幕<span class="hb">藍光</span>會抑制<span class="hb">褪黑激素</span>分泌<br/>
+              讓大腦誤以為「還不到睡覺時間」<br/>
+              即使關掉手機，仍需 30~60 分鐘才能放鬆入睡
+            </div>
+          </div>
+          <div class="cb cbg">
+            <div class="hg" style="font-size:17px;margin-bottom:7px;">✅ 簡單有效的改善方式</div>
+            <ul class="cl">
+              <li><span class="b">🌙</span><span class="chalk-text" style="font-size:17px;">睡前 <span class="hg">1 小時</span>不碰手機</span></li>
+              <li><span class="b">🚪</span><span class="chalk-text" style="font-size:17px;"><span class="hg">寢室不放手機</span>，充電在客廳</span></li>
+              <li><span class="b">⏰</span><span class="chalk-text" style="font-size:17px;">固定就寢時間，建立生理時鐘</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：Journal of Education and Educational Research — The Impact of Social Media on the Adolescent Brain</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+    </div>
+    <div class="slide-badge">10 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S11 深度注意力 ══ -->
+<div class="slide" id="slide-11">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🎯 學習需要「深度注意力」</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;flex:1;margin-top:8px;" class="a">
+        <div class="lay-compare" style="flex:1;">
+          <div class="cb cbg" style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;font-size:32px;">📚</div>
+            <div class="hg" style="font-size:20px;text-align:center;">深度注意力<br/><span style="font-size:13px;font-weight:400;opacity:0.65;">Deep Attention</span></div>
+            <ul class="cl" style="margin-top:4px;">
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">持續閱讀長篇文章</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">長時間深入思考</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">解決複雜多步驟問題</span></li>
+              <li><span class="b">✅</span><span class="chalk-text" style="font-size:17px;">延遲等待成果出現</span></li>
+            </ul>
+            <div style="margin-top:auto;padding:8px;text-align:center;border:2px dashed rgba(144,245,176,0.5);border-radius:6px;background:rgba(144,245,176,0.07);">
+              <div class="hg" style="font-size:15px;">學習、創造、深度思考</div>
+            </div>
+          </div>
+          <div class="vs-badge" style="font-size:36px;">≠</div>
+          <div class="cb cbp" style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;font-size:32px;">📱</div>
+            <div class="hp" style="font-size:20px;text-align:center;">超速注意力<br/><span style="font-size:13px;font-weight:400;opacity:0.65;">Hyper Attention</span></div>
+            <ul class="cl" style="margin-top:4px;">
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">快速感官刺激</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">每幾秒切換一次</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">立即得到回饋</span></li>
+              <li><span class="b">⚡</span><span class="chalk-text" style="font-size:17px;">完全等不及結果</span></li>
+            </ul>
+            <div style="margin-top:auto;padding:8px;text-align:center;border:2px dashed rgba(245,160,160,0.5);border-radius:6px;background:rgba(245,160,160,0.07);">
+              <div class="hp" style="font-size:15px;">娛樂、消費、被動接收</div>
+            </div>
+          </div>
+        </div>
+        <div class="cb cby" style="text-align:center;padding:12px;">
+          <div class="hy" style="font-size:18px;">💬 這也是老師普遍感受到：學生愈來愈「<span class="chalk-ul hy">坐不住</span>」的核心原因</div>
+        </div>
+      </div>
+      <div class="source-note">資料來源：Springer — Short-form videos, digital routines and neurocognitive outcomes in youth 2026</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+    </div>
+    <div class="slide-badge">11 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S12 四大面向整理 ══ -->
+<div class="slide" id="slide-12">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">📊 短影音影響的四大面向（整理）</div>
+      <div class="chalk-divider a"></div>
+      <div class="lay-four a" style="margin-top:10px;gap:13px;">
+        <div class="cb cby" style="position:relative;display:flex;flex-direction:column;gap:8px;">
+          <div class="card-num" style="color:var(--chalk-yellow);">①</div>
+          <div class="hy" style="font-size:18px;">👁️ 注意力</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.6;">
+            培養<span class="hy">快速切換</span>習慣，而非持續專注。<br/>
+            課堂覺得太慢、書本覺得太長，坐不住
+          </div>
+        </div>
+        <div class="cb cbb" style="position:relative;display:flex;flex-direction:column;gap:8px;">
+          <div class="card-num" style="color:var(--chalk-blue);">②</div>
+          <div class="hb" style="font-size:18px;">🧩 工作記憶</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.6;">
+            高頻切換增加<span class="hb">認知負荷</span>。<br/>
+            閱讀理解、問題解決、深度推理能力下降
+          </div>
+        </div>
+        <div class="cb cbp" style="position:relative;display:flex;flex-direction:column;gap:8px;">
+          <div class="card-num" style="color:var(--chalk-pink);">③</div>
+          <div class="hp" style="font-size:18px;">🎮 執行功能</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.6;">
+            過度即時回饋導致<span class="hp">自控力、規畫力</span>變弱。<br/>
+            作業拖延、遇難放棄、無法等待
+          </div>
+        </div>
+        <div class="cb cbg" style="position:relative;display:flex;flex-direction:column;gap:8px;">
+          <div class="card-num" style="color:var(--chalk-green);">④</div>
+          <div class="hg" style="font-size:18px;">😴 睡眠</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.6;">
+            目前<span class="hg">證據最一致</span>的面向。<br/>
+            睡眠不足又進一步影響前三項，形成惡性循環
+          </div>
+        </div>
+      </div>
+      <div class="cb cbo a" style="margin-top:13px;text-align:center;padding:13px;">
+        <div class="ho" style="font-size:18px;">🔑 四個面向環環相扣——睡眠不足 → 注意力差 → 工作記憶弱 → 執行功能降低 → 更難離開手機</div>
+      </div>
+      <div class="source-note">資料來源：PubMed × Springer Nature × Frontiers（2021–2026）</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+    </div>
+    <div class="slide-badge">12 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S13 國際趨勢 ══ -->
+<div class="slide" id="slide-13">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">🌍 國際趨勢：各國已開始行動</div>
+      <div class="chalk-divider a"></div>
+      <div class="lay-four a" style="margin-top:10px;gap:13px;">
+        <div class="cb cby" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+          <div style="font-size:34px;">🇦🇺</div>
+          <div class="hy" style="font-size:18px;">澳洲</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.65;">
+            2024 年正式立法<br/>
+            <span class="hy">16 歲以下</span>禁用社群媒體<br/>
+            違反者平台可被重罰
+          </div>
+        </div>
+        <div class="cb cbb" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+          <div style="font-size:34px;">🇫🇷</div>
+          <div class="hb" style="font-size:18px;">法國</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.65;">
+            全面推動<br/><span class="hb">校園禁手機</span><br/>
+            從小學到高中全面執行
+          </div>
+        </div>
+        <div class="cb cbg" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+          <div style="font-size:34px;">🇬🇧</div>
+          <div class="hg" style="font-size:18px;">英國</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.65;">
+            積極立法研議<br/>
+            <span class="hg">16 歲以下</span>限制社群媒體<br/>
+            多所學校已禁帶手機
+          </div>
+        </div>
+        <div class="cb cbp" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+          <div style="font-size:34px;">🌏</div>
+          <div class="hp" style="font-size:18px;">台灣</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.65;">
+            部分縣市推動<br/><span class="hp">校園禁手機</span>政策<br/>
+            相關立法討論持續中
+          </div>
+        </div>
+      </div>
+      <div class="cb cbo a" style="margin-top:13px;text-align:center;padding:14px;">
+        <div class="ho" style="font-size:18px;line-height:1.6;">
+          🗳️ 各國共識：保護孩子大腦發展的黃金期，比平台商業利益更重要
+        </div>
+      </div>
+      <div class="source-note">資料整理：各國政府政策公告（2023–2025）</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+    </div>
+    <div class="slide-badge">13 / 14</div>
+  </div>
+</div>
+
+<!-- ══ S14 家長行動 ══ -->
+<div class="slide" id="slide-14">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">📢 家長可以做的事</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:11px;flex:1;margin-top:8px;" class="a">
+
+        <!-- 第一層：行動清單（兩欄） -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+          <div class="cb cbg" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="hg" style="font-size:16px;">🏠 家庭環境調整</div>
+            <ul class="cl">
+              <li><span class="b">🌙</span><span class="chalk-text" style="font-size:17px;">睡前 <span class="hg">1 小時</span>不碰手機（全家）</span></li>
+              <li><span class="b">📵</span><span class="chalk-text" style="font-size:17px;">寢室<span class="hg">不放手機</span>，充電在客廳</span></li>
+              <li><span class="b">⏱️</span><span class="chalk-text" style="font-size:17px;">設定每日<span class="hg">使用時限</span>共同遵守</span></li>
+            </ul>
+          </div>
+          <div class="cb cbb" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="hb" style="font-size:16px;">🤝 親子互動策略</div>
+            <ul class="cl">
+              <li><span class="b">🚫</span><span class="chalk-text" style="font-size:17px;">14 歲前<span class="hb">不開社群帳號</span></span></li>
+              <li><span class="b">🗣️</span><span class="chalk-text" style="font-size:17px;">和孩子<span class="hb">討論</span>科學研究原因</span></li>
+              <li><span class="b">🎮</span><span class="chalk-text" style="font-size:17px;">提供<span class="hb">替代活動</span>填補空閒</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 第二層：示範橫條 -->
+        <div class="cb cby" style="display:flex;align-items:center;gap:16px;padding:12px 18px;">
+          <div style="font-size:28px;">🪞</div>
+          <div style="flex:1;">
+            <div class="hy" style="font-size:16px;margin-bottom:4px;">💡 家長先做示範——最有效的教育方式</div>
+            <div class="chalk-text" style="font-size:17px;line-height:1.5;">父母的手機使用習慣，是孩子最直接的<span class="hy">學習模板</span>。說教不如身教，規定不如示範。</div>
+          </div>
+        </div>
+
+        <!-- 第三層：三格結語 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;flex:1;">
+          <div class="cb cbp" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;">
+            <div style="font-size:26px;">🧠</div>
+            <div class="hp" style="font-size:15px;">保護大腦發展</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.75;">黃金期只有一次</div>
+          </div>
+          <div class="cb cbo" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;">
+            <div style="font-size:26px;">🤲</div>
+            <div class="ho" style="font-size:15px;">共同建立規範</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.75;">不是控制，是保護</div>
+          </div>
+          <div class="cb cbg" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;">
+            <div style="font-size:26px;">❤️</div>
+            <div class="hg" style="font-size:15px;">我們這代的責任</div>
+            <div class="chalk-text" style="font-size:13px;opacity:0.75;">下一頁：親子討論策略 →</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="source-note">📚 參考資料：Springer Nature、Frontiers、PubMed（2021–2026）｜整理供家長參考</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+      <div class="chalk-piece" style="background:#f5a0a0;"></div>
+    </div>
+    <div class="slide-badge">14 / 15</div>
+  </div>
+</div>
+
+<!-- ══ S15 親子對話策略 ══ -->
+<div class="slide" id="slide-15">
+  <div class="board"><div class="eraser-marks"></div>
+    <div class="board-content">
+      <div class="chalk-title a" style="font-size:32px;margin-bottom:3px;">💬 和孩子討論手機使用的具體策略</div>
+      <div class="chalk-divider a"></div>
+      <div style="display:flex;flex-direction:column;gap:9px;flex:1;margin-top:7px;" class="a">
+
+        <!-- 第一層：核心原則橫條（精簡） -->
+        <div class="cb cby" style="display:flex;align-items:center;gap:12px;padding:9px 14px;">
+          <div style="font-size:22px;">🎯</div>
+          <div class="chalk-text" style="font-size:16px;line-height:1.45;flex:1;">
+            核心原則：<span class="hy">不是「禁止」，而是「一起理解」</span>——讓孩子明白科學原因，比命令更有效也更持久
+          </div>
+        </div>
+
+        <!-- 第二層：四格情境話術 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;">
+
+          <div class="cb cbg" style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;">
+            <div class="hg" style="font-size:15px;">📖 情境 ① 解釋科學原因</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;opacity:0.65;">可以說：</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;">
+              「短影音會讓大腦<span class="hg">一直期待下一個刺激</span>，像上癮一樣。不是你意志力不夠，是大腦的反應。我們一起想辦法。」
+            </div>
+          </div>
+
+          <div class="cb cbb" style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;">
+            <div class="hb" style="font-size:15px;">🤝 情境 ② 共同制定規則</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;opacity:0.65;">可以說：</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;">
+              「我們一起決定每天用多久、什麼時候用。<span class="hb">你覺得怎樣合理？</span>我也會遵守同樣的規定。」
+            </div>
+          </div>
+
+          <div class="cb cbp" style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;">
+            <div class="hp" style="font-size:15px;">😴 情境 ③ 解決睡眠問題</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;opacity:0.65;">可以說：</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;">
+              「手機藍光會讓大腦誤以為是白天，<span class="hp">睡前滑手機更難睡著</span>。試試睡前一小時把手機放客廳充電？」
+            </div>
+          </div>
+
+          <div class="cb cbo" style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;">
+            <div class="ho" style="font-size:15px;">🌟 情境 ④ 給予替代選擇</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;opacity:0.65;">可以說：</div>
+            <div class="chalk-text" style="font-size:14px;line-height:1.5;">
+              「除了手機，你最喜歡做什麼？」<span class="ho">讓孩子主動提出替代活動</span>（運動、畫畫、閱讀），比家長指定更容易堅持。
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 第三層：避免說的話（緊湊橫條） -->
+        <div class="cb cbp" style="display:flex;align-items:center;gap:12px;padding:9px 14px;">
+          <div style="font-size:18px;flex-shrink:0;">🚫</div>
+          <div style="flex:1;">
+            <span class="hp" style="font-size:14px;font-weight:700;">盡量避免（易引發對抗）：</span>
+            <span class="chalk-text" style="font-size:13px;opacity:0.85;">
+              &nbsp;❌「你怎麼這麼沉迷！」
+              &nbsp;❌「我說不行就不行！」
+              &nbsp;❌「你同學也這樣，不代表對的！」
+              &nbsp;❌「再滑就沒收！」
+            </span>
+          </div>
+        </div>
+
+      </div>
+      <div class="source-note">整理自：正向教養（Positive Discipline）× 動機式晤談（MI）× 神經科學溝通建議</div>
+    </div>
+    <div class="board-tray">
+      <div class="chalk-piece" style="background:#f0ede0;"></div>
+      <div class="chalk-piece" style="background:#f5e642;"></div>
+      <div class="chalk-piece" style="background:#90d0f5;"></div>
+      <div class="chalk-piece" style="background:#90f5b0;"></div>
+    </div>
+    <div class="slide-badge">15 / 15</div>
+  </div>
+</div>
+
+</div><!-- /slideshow -->
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">&#8592;</button>
+  <div class="nav-dots" id="navDots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">&#8594;</button>
+</div>
+<div class="key-hint">← → 鍵盤切換</div>
+
+<script>
+  const TOTAL = 15;
+  let cur = 0;
+  const dotsEl = document.getElementById('navDots');
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => go(i);
+    dotsEl.appendChild(d);
+  }
+  function update() {
+    document.querySelectorAll('.slide').forEach((s,i) => s.classList.toggle('active', i === cur));
+    document.querySelectorAll('.nav-dot').forEach((d,i) => d.classList.toggle('active', i === cur));
+  }
+  function changeSlide(dir) { cur = (cur + dir + TOTAL) % TOTAL; update(); }
+  function go(i) { cur = i; update(); }
+  document.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+    if (e.key==='ArrowLeft' ||e.key==='ArrowUp')   changeSlide(-1);
+  });
+</script>
+</body>
+</html>
